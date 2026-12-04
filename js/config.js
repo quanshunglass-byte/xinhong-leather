@@ -9,7 +9,7 @@ window.XH_CONFIG = {
   ADDRESS: 'Room 201, No. 5, Yongyuan Streets, Baihao Village, Dongguan, China',
   INSTAGRAM: 'https://www.instagram.com/xinhong_leather_accessories',
   SITE_URL: 'https://xinhongleather.cc.cd',
-  GA_MEASUREMENT_ID: '', // e.g. 'G-XXXXXXXXXX' — paste the new GA4 ID for xinhongleather.cc.cd here
+  GA_MEASUREMENT_ID: 'G-RKZQ43MPHD', // e.g. 'G-XXXXXXXXXX' — paste the new GA4 ID for xinhongleather.cc.cd here
   GSC_VERIFICATION: '', // Google Search Console HTML-tag verification code, e.g. 'abc123...' — paste here
   MAX_FILE_MB: 10
 };
