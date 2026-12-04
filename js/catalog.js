@@ -69,7 +69,7 @@
     var rows = [['SKU', 'Material', 'Price (USD)', 'Dimensions', 'Colors', 'Image', 'Product page']];
     list.forEach(function (p) {
       rows.push([p.sku, p.materialEn, p.price == null ? 'Price on request' : Number(p.price).toFixed(2),
-        p.dimensions || '', (p.colors || []).join('; '), p.image, 'product.html?id=' + p.id]);
+        p.dimensions || '', (p.colors || []).join('; '), p.image, '/product/?id=' + p.id]);
     });
     var csv = rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n');
     var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });

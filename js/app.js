@@ -29,8 +29,8 @@
   function webpSrc(jpg) { return jpg ? jpg.replace(/\.jpe?g$/i, '.webp') : jpg; }
   function pictureHTML(p, cls, eager) {
     var alt = esc(p.sku + ' — ' + (p.materialEn || 'Leather'));
-    return '<picture><source srcset="' + esc(webpSrc(p.image)) + '" type="image/webp">' +
-      '<img src="' + esc(p.image) + '" alt="' + alt + '" width="600" height="600" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async"' + (cls ? ' class="' + cls + '"' : '') + '></picture>';
+    return '<picture><source srcset="' + esc('/' + webpSrc(p.image)) + '" type="image/webp">' +
+      '<img src="' + esc('/' + p.image) + '" alt="' + alt + '" width="600" height="600" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async"' + (cls ? ' class="' + cls + '"' : '') + '></picture>';
   }
   window.pictureHTML = pictureHTML;
 
@@ -108,7 +108,7 @@
       return '<span class="swatch swatch-' + String(c).toLowerCase().replace(/[^a-z]/g, '') + '" title="' + esc(col(c)) + '"></span>';
     }).join('');
     return '<article class="card reveal in" data-id="' + p.id + '">' +
-      '<a href="product.html?id=' + p.id + '" class="card-media-link" aria-label="' + esc(t('cat.details') + ': ' + p.sku) + '">' +
+      '<a href="/product/?id=' + p.id + '" class="card-media-link" aria-label="' + esc(t('cat.details') + ': ' + p.sku) + '">' +
       '<div class="card-media">' + pictureHTML(p) +
       '<span class="sku-tag">' + esc(p.sku) + '</span>' +
       (price ? '<span class="price-tag">' + price + '</span>' : '') +
@@ -118,7 +118,7 @@
       '<span class="card-dims">' + esc(p.dimensions || t('prod.ask_us')) + '</span>' +
       (colors ? '<div class="swatches">' + colors + '</div>' : '') +
       '<div class="card-actions">' +
-      '<a class="btn btn-outline btn-sm" href="product.html?id=' + p.id + '">' + esc(t('cat.details')) + '</a>' +
+      '<a class="btn btn-outline btn-sm" href="/product/?id=' + p.id + '">' + esc(t('cat.details')) + '</a>' +
       '<button class="btn btn-primary btn-sm" data-add-inquiry="' + p.id + '" aria-label="' + esc(t('cat.add') + ' ' + p.sku) + '">+ ' + esc(t('cat.add')) + '</button>' +
       '</div></div></article>';
   };
@@ -135,7 +135,7 @@
     sendBtn.href = whatsappUrl(buildInquiryText());
     var body = drawer.querySelector('.drawer-body');
     if (!list.length) {
-      body.innerHTML = '<div class="empty-inquiry"><span class="eyebrow">' + esc(t('inq.empty_t')) + '</span><h3>' + esc(t('inq.empty_t')) + '</h3><p>' + esc(t('inq.empty_d')) + '</p><a class="btn btn-primary" href="catalog.html">' + esc(t('hero.cta_catalog')) + '</a></div>';
+      body.innerHTML = '<div class="empty-inquiry"><span class="eyebrow">' + esc(t('inq.empty_t')) + '</span><h3>' + esc(t('inq.empty_t')) + '</h3><p>' + esc(t('inq.empty_d')) + '</p><a class="btn btn-primary" href="/catalog/">' + esc(t('hero.cta_catalog')) + '</a></div>';
       return;
     }
     body.innerHTML = list.map(function (item) {

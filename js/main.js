@@ -67,7 +67,7 @@
       mats.innerHTML = top.map(function (m) {
         var label = window.xhTranslateMaterial ? window.xhTranslateMaterial(m) : m;
         var n = counts[m];
-        return '<a class="mat-card" href="catalog.html?material=' + encodeURIComponent(m) + '" style="text-decoration:none;color:inherit">' +
+        return '<a class="mat-card" href="/catalog/?material=' + encodeURIComponent(m) + '" style="text-decoration:none;color:inherit">' +
           '<b>' + window.esc(label) + '</b><span>' + n + ' ' + window.esc(window.xhT('home.styles_word')) + ' · ' + window.esc(window.xhT('home.view')) + ' →</span></a>';
       }).join('');
     }

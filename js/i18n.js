@@ -30,7 +30,7 @@
 
   function loadDict(lang) {
     if (cache[lang]) return Promise.resolve(cache[lang]);
-    return fetch('i18n/' + lang + '.json').then(function (r) {
+    return fetch('/i18n/' + lang + '.json').then(function (r) {
       if (!r.ok) throw new Error('i18n ' + lang + ' HTTP ' + r.status);
       return r.json();
     }).then(function (d) { cache[lang] = d; return d; });

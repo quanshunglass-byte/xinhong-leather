@@ -11,7 +11,7 @@
     var p = window.findProduct ? window.findProduct(id) : null;
     if (!p) {
       wrap.innerHTML = '<div class="empty"><h3>' + window.esc(window.xhT('prod.notfound')) + '</h3>' +
-        '<p><a class="btn btn-primary" href="catalog.html">' + window.esc(window.xhT('prod.back')) + '</a></p></div>';
+        '<p><a class="btn btn-primary" href="/catalog/">' + window.esc(window.xhT('prod.back')) + '</a></p></div>';
       return;
     }
     var products = window.getProducts();
@@ -45,13 +45,13 @@
       '<div class="pd-actions">' +
       '<button class="btn btn-primary" data-add-inquiry="' + p.id + '">+ ' + window.esc(window.xhT('cat.add')) + '</button>' +
       '<a class="btn btn-whatsapp" href="' + window.esc(window.whatsappUrl(waText)) + '" target="_blank" rel="noopener noreferrer">' + window.esc(window.xhT('prod.ask')) + '</a>' +
-      '<a class="btn btn-outline" href="quote.html?product=' + window.esc(p.sku) + '">' + window.esc(window.xhT('nav.quote')) + '</a>' +
+      '<a class="btn btn-outline" href="/quote/?product=' + window.esc(p.sku) + '">' + window.esc(window.xhT('nav.quote')) + '</a>' +
       '</div>' +
       '<div class="ask-box"><b>' + window.esc(window.xhT('prod.ask_box_t')) + '</b><p style="margin:.4em 0 0">' + window.esc(window.xhT('prod.ask_box_d')) + '</p></div>' +
       '</div></div>' +
       '<nav class="pd-nav" aria-label="Product navigation">' +
-      '<a class="btn btn-outline btn-sm" href="product.html?id=' + prev.id + '">← ' + window.esc(window.xhT('prod.prev')) + ' ' + window.esc(prev.sku) + '</a>' +
-      '<a class="btn btn-outline btn-sm" href="product.html?id=' + next.id + '">' + window.esc(window.xhT('prod.next')) + ' ' + window.esc(next.sku) + ' →</a>' +
+      '<a class="btn btn-outline btn-sm" href="/product/?id=' + prev.id + '">← ' + window.esc(window.xhT('prod.prev')) + ' ' + window.esc(prev.sku) + '</a>' +
+      '<a class="btn btn-outline btn-sm" href="/product/?id=' + next.id + '">' + window.esc(window.xhT('prod.next')) + ' ' + window.esc(next.sku) + ' →</a>' +
       '</nav>' +
       (related.length ? '<section class="section" style="padding-bottom:0"><div class="section-head"><h2>' + window.esc(window.xhT('prod.related')) + '</h2></div><div class="grid">' + related.map(function (r) { return window.renderCard(r); }).join('') + '</div></section>' : '');
     /* zoom: hover-follow on fine pointers, click toggles */
@@ -67,6 +67,25 @@
       var y = ((e.clientY - r.top) / r.height) * 100;
       img.style.transformOrigin = x + '% ' + y + '%';
     });
+
+    /* Product JSON-LD (real data only: SKU, material, price when published) */
+    try {
+      var ld = document.getElementById('product-ld');
+      if (!ld) { ld = document.createElement('script'); ld.id = 'product-ld'; ld.type = 'application/ld+json'; document.head.appendChild(ld); }
+      var po = {"@context": "https://schema.org", "@type": "Product", "name": p.sku,
+        "description": p.sku + ' — ' + p.materialEn + ' leather handbag, wholesale from Xinhong Leather, Dongguan, China.',
+        "image": 'https://xinhongleather.cc.cd/' + p.image,
+        "brand": {"@type": "Brand", "name": "Xinhong Leather"},
+        "material": p.materialEn, "url": 'https://xinhongleather.cc.cd/product/?id=' + p.id};
+      if (p.price != null) po.offers = {"@type": "Offer", "priceCurrency": "USD", "price": p.price, "availability": "https://schema.org/InStock", "url": po.url};
+      ld.textContent = JSON.stringify(po);
+      var bc = document.getElementById('product-bc');
+      if (!bc) { bc = document.createElement('script'); bc.id = 'product-bc'; bc.type = 'application/ld+json'; document.head.appendChild(bc); }
+      bc.textContent = JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xinhongleather.cc.cd/"},
+        {"@type": "ListItem", "position": 2, "name": "Catalog", "item": "https://xinhongleather.cc.cd/catalog/"},
+        {"@type": "ListItem", "position": 3, "name": p.sku, "item": po.url}]});
+    } catch (e) {}
     document.title = p.sku + ' — ' + mat + ' | Xinhong Leather';
   }
 
