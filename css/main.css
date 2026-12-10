@@ -297,3 +297,6 @@ dialog.drawer::backdrop{background:rgba(20,12,6,.5)}
   .whatsapp-float{padding:13px}
   .topbar .container{gap:12px;font-size:.76rem}
 }
+
+.social-link{display:inline-flex;align-items:center;gap:8px}
+.social-link svg{width:18px;height:18px;fill:currentColor;flex:none}
