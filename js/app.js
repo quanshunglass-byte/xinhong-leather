@@ -23,6 +23,23 @@
   window.getProducts = getProducts;
   window.findProduct = function (id) { return getProducts().find(function (p) { return p.id === Number(id); }); };
 
+  /* Clean product URLs: /product/<sku-slug>/ (duplicate SKUs get -2, -3…) */
+  function slugBase(p) {
+    var s = String(p.sku || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return s || ('style-' + p.id); /* e.g. SKU 中国雪球 has no ASCII slug */
+  }
+  window.productSlug = function (p) {
+    var base = slugBase(p);
+    var same = getProducts().filter(function (x) { return slugBase(x) === base; });
+    if (same.length > 1) {
+      var idx = same.findIndex(function (x) { return x.id === p.id; });
+      if (idx > 0) return base + '-' + (idx + 1);
+    }
+    return base;
+  };
+  window.productUrl = function (p) { return '/product/' + window.productSlug(p) + '/'; };
+
+
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   window.esc = esc;
 
@@ -108,7 +125,7 @@
       return '<span class="swatch swatch-' + String(c).toLowerCase().replace(/[^a-z]/g, '') + '" title="' + esc(col(c)) + '"></span>';
     }).join('');
     return '<article class="card reveal in" data-id="' + p.id + '">' +
-      '<a href="/product/?id=' + p.id + '" class="card-media-link" aria-label="' + esc(t('cat.details') + ': ' + p.sku) + '">' +
+      '<a href="' + window.productUrl(p) + '" class="card-media-link" aria-label="' + esc(t('cat.details') + ': ' + p.sku) + '">' +
       '<div class="card-media">' + pictureHTML(p) +
       '<span class="sku-tag">' + esc(p.sku) + '</span>' +
       (price ? '<span class="price-tag">' + price + '</span>' : '') +
@@ -118,7 +135,7 @@
       '<span class="card-dims">' + esc(p.dimensions || t('prod.ask_us')) + '</span>' +
       (colors ? '<div class="swatches">' + colors + '</div>' : '') +
       '<div class="card-actions">' +
-      '<a class="btn btn-outline btn-sm" href="/product/?id=' + p.id + '">' + esc(t('cat.details')) + '</a>' +
+      '<a class="btn btn-outline btn-sm" href="' + window.productUrl(p) + '">' + esc(t('cat.details')) + '</a>' +
       '<button class="btn btn-primary btn-sm" data-add-inquiry="' + p.id + '" aria-label="' + esc(t('cat.add') + ' ' + p.sku) + '">+ ' + esc(t('cat.add')) + '</button>' +
       '</div></div></article>';
   };

@@ -81,8 +81,9 @@
     });
     /* per-page meta title / description */
     var page = document.body.getAttribute('data-page') || 'index';
-    var mt = lookup('meta.' + page + '.title', currentDict);
-    var md = lookup('meta.' + page + '.description', currentDict);
+    if (document.body.getAttribute('data-product-id')) page = null; /* static product page: keep unique title/description */
+    var mt = page ? lookup('meta.' + page + '.title', currentDict) : null;
+    var md = page ? lookup('meta.' + page + '.description', currentDict) : null;
     if (mt) document.title = mt;
     if (md) { var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute('content', md); }
     /* language selector label */

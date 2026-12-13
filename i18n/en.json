@@ -5,7 +5,7 @@
       "description": "Wholesale leather handbags, totes and small leather goods from Dongguan, China. 199 styles in top-grain cowhide, sheepskin and more. OEM / ODM for brands worldwide."
     },
     "catalog": {
-      "title": "Catalog — 199 Wholesale Leather Styles | Xinhong Leather",
+      "title": "Wholesale Leather Handbag Catalog — 199 Styles | Xinhong Leather",
       "description": "Browse 199 wholesale leather handbag styles: top-grain cowhide, mercerized matte cowhide, split cowhide and sheepskin. Search, filter and request a quote."
     },
     "product": {
@@ -13,15 +13,15 @@
       "description": "Wholesale leather handbag style from Xinhong Leather, Dongguan China. Specifications, pricing and OEM / ODM options."
     },
     "about": {
-      "title": "About Us | Xinhong Leather",
+      "title": "About Xinhong Leather — Wholesale Leather Handbag Manufacturer, Dongguan China",
       "description": "Xinhong Leather is a wholesale leather goods manufacturer in Dongguan, China, supplying handbags, totes and small leather goods to brands worldwide."
     },
     "oem": {
-      "title": "OEM & ODM Services | Xinhong Leather",
+      "title": "OEM & ODM Leather Handbag Manufacturing | Xinhong Leather",
       "description": "Private label and custom leather goods manufacturing: your design, logo, materials and packaging. Wholesale OEM / ODM from Dongguan, China."
     },
     "quality": {
-      "title": "Quality Control | Xinhong Leather",
+      "title": "Quality Control — Wholesale Leather Handbags | Xinhong Leather",
       "description": "How Xinhong Leather checks materials, stitching and finishing before shipment. Ask our team for inspection details and documentation."
     },
     "faq": {
@@ -29,11 +29,11 @@
       "description": "Answers about wholesale ordering, pricing, customization, samples, shipping and payment for Xinhong Leather styles."
     },
     "quote": {
-      "title": "Get a Quote | Xinhong Leather",
+      "title": "Get a Wholesale Quote — Leather Handbags & OEM/ODM | Xinhong Leather",
       "description": "Request a wholesale quotation for Xinhong Leather handbags and leather goods. Tell us the styles, quantities and customization you need."
     },
     "contact": {
-      "title": "Contact Us | Xinhong Leather",
+      "title": "Contact Xinhong Leather — Wholesale & OEM/ODM Inquiries",
       "description": "Contact Xinhong Leather in Dongguan, China — WhatsApp +86 180 7767 5948. Wholesale and OEM / ODM inquiries welcome."
     },
     "privacy": {
@@ -101,7 +101,10 @@
     "oem_text": "Send us your design, logo or reference sample. We confirm materials, colours and details with you before production, so what arrives matches what you approved.",
     "oem_cta": "Explore OEM / ODM",
     "styles_word": "styles",
-    "view": "View styles"
+    "view": "View styles",
+    "seo_title": "Wholesale leather handbags from Dongguan, China",
+    "seo_p1": "Xinhong Leather supplies wholesale leather handbags, totes and small leather goods to brands and retailers worldwide. Our <a href=\"/catalog/\">catalog of 199 wholesale styles</a> covers top-grain cowhide, mercerized matte cowhide, split cowhide, sheepskin and more — search by style number, material or colour, and add the styles you like to your inquiry list.",
+    "seo_p2": "Looking for private label? Our <a href=\"/oem-odm/\">OEM / ODM service</a> produces your design with your logo, materials and packaging. See <a href=\"/quality/\">how we check quality before shipment</a>, read <a href=\"/faq/\">answers to common wholesale questions</a>, or message us on WhatsApp for pricing, minimum order quantities and lead times."
   },
   "cta": {
     "title": "Ready to build your next collection?",
@@ -145,7 +148,8 @@
     "add": "Inquiry",
     "por": "Price on request",
     "per_piece": "per piece",
-    "clear_filters": "Clear filters"
+    "clear_filters": "Clear filters",
+    "seo_intro": "Every style below is available for wholesale and OEM / ODM private label. Prices are per piece in US dollars where shown; styles marked “price on request” are quoted by quantity and customization. New to ordering? Read our <a href=\"/faq/\">wholesale FAQ</a> or <a href=\"/quote/\">request a quote</a>."
   },
   "prod": {
     "eyebrow": "From our collection",

@@ -8,7 +8,16 @@
     if (!wrap) return;
     var id = null;
     try { id = Number(new URLSearchParams(window.location.search).get('id')); } catch (e) {}
+    if (!id && document.body.getAttribute('data-product-id')) {
+      id = Number(document.body.getAttribute('data-product-id'));
+    }
     var p = window.findProduct ? window.findProduct(id) : null;
+    if (p && /\/product\/?$/.test(window.location.pathname) && window.productUrl) {
+      var lang = null;
+      try { lang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+      window.location.replace(window.productUrl(p) + (lang ? '?lang=' + lang : ''));
+      return;
+    }
     if (!p) {
       wrap.innerHTML = '<div class="empty"><h3>' + window.esc(window.xhT('prod.notfound')) + '</h3>' +
         '<p><a class="btn btn-primary" href="/catalog/">' + window.esc(window.xhT('prod.back')) + '</a></p></div>';
@@ -50,8 +59,8 @@
       '<div class="ask-box"><b>' + window.esc(window.xhT('prod.ask_box_t')) + '</b><p style="margin:.4em 0 0">' + window.esc(window.xhT('prod.ask_box_d')) + '</p></div>' +
       '</div></div>' +
       '<nav class="pd-nav" aria-label="Product navigation">' +
-      '<a class="btn btn-outline btn-sm" href="/product/?id=' + prev.id + '">← ' + window.esc(window.xhT('prod.prev')) + ' ' + window.esc(prev.sku) + '</a>' +
-      '<a class="btn btn-outline btn-sm" href="/product/?id=' + next.id + '">' + window.esc(window.xhT('prod.next')) + ' ' + window.esc(next.sku) + ' →</a>' +
+      '<a class="btn btn-outline btn-sm" href="' + window.productUrl(prev) + '">← ' + window.esc(window.xhT('prod.prev')) + ' ' + window.esc(prev.sku) + '</a>' +
+      '<a class="btn btn-outline btn-sm" href="' + window.productUrl(next) + '">' + window.esc(window.xhT('prod.next')) + ' ' + window.esc(next.sku) + ' →</a>' +
       '</nav>' +
       (related.length ? '<section class="section" style="padding-bottom:0"><div class="section-head"><h2>' + window.esc(window.xhT('prod.related')) + '</h2></div><div class="grid">' + related.map(function (r) { return window.renderCard(r); }).join('') + '</div></section>' : '');
     /* zoom: hover-follow on fine pointers, click toggles */
@@ -76,7 +85,7 @@
         "description": p.sku + ' — ' + p.materialEn + ' leather handbag, wholesale from Xinhong Leather, Dongguan, China.',
         "image": 'https://xinhongleather.cc.cd/' + p.image,
         "brand": {"@type": "Brand", "name": "Xinhong Leather"},
-        "material": p.materialEn, "url": 'https://xinhongleather.cc.cd/product/?id=' + p.id};
+        "material": p.materialEn, "url": 'https://xinhongleather.cc.cd' + window.productUrl(p)};
       if (p.price != null) po.offers = {"@type": "Offer", "priceCurrency": "USD", "price": p.price, "availability": "https://schema.org/InStock", "url": po.url};
       ld.textContent = JSON.stringify(po);
       var bc = document.getElementById('product-bc');
@@ -86,7 +95,7 @@
         {"@type": "ListItem", "position": 2, "name": "Catalog", "item": "https://xinhongleather.cc.cd/catalog/"},
         {"@type": "ListItem", "position": 3, "name": p.sku, "item": po.url}]});
     } catch (e) {}
-    document.title = p.sku + ' — ' + mat + ' | Xinhong Leather';
+    document.title = p.sku + ' ' + mat + ' Wholesale Leather Handbag | Xinhong Leather';
   }
 
   function boot() { if (!el('product-detail')) return; render(); document.addEventListener('xh-lang-changed', render); }
