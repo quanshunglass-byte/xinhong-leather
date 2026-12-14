@@ -300,3 +300,92 @@ dialog.drawer::backdrop{background:rgba(20,12,6,.5)}
 
 .social-link{display:inline-flex;align-items:center;gap:8px}
 .social-link svg{width:18px;height:18px;fill:currentColor;flex:none}
+
+/* ---------- 3D visual upgrade (2026-12-14) ---------- */
+/* Hero: animated orbs, 3D stage, floating layers, orbit ring, shimmer */
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none;z-index:1}
+.hero::before{width:520px;height:520px;top:-180px;inset-inline-end:-120px;background:radial-gradient(circle,rgba(217,185,127,.5),transparent 65%);animation:orbFloat 9s ease-in-out infinite}
+.hero::after{width:380px;height:380px;bottom:-160px;inset-inline-start:-100px;background:radial-gradient(circle,rgba(200,164,94,.35),transparent 65%);animation:orbFloat 12s ease-in-out infinite reverse}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-30px,26px,0) scale(1.08)}}
+.hero h1 em{background:linear-gradient(100deg,var(--gold) 20%,#fff3d6 40%,var(--gold) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{0%{background-position:120% 0}100%{background-position:-80% 0}}
+.hero-visual{perspective:1200px;transform-style:preserve-3d;transition:transform .25s ease-out}
+.hero-orbit{position:absolute;width:min(430px,88%);aspect-ratio:1;border:1.5px dashed rgba(217,185,127,.55);border-radius:50%;inset-inline-end:2%;top:0;z-index:0;animation:orbitSpin 26s linear infinite;transform:rotateX(62deg)}
+.hero-orbit::after{content:"";position:absolute;top:-6px;inset-inline-start:50%;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(217,185,127,.9)}
+@keyframes orbitSpin{from{transform:rotateX(62deg) rotateZ(0)}to{transform:rotateX(62deg) rotateZ(360deg)}}
+.hero-img{border-radius:22px;box-shadow:0 40px 70px rgba(0,0,0,.5),0 12px 24px rgba(0,0,0,.35);transform-style:preserve-3d}
+.hero-img.main{transform:translateZ(46px) rotateY(-7deg)}
+.hero-img.second{transform:translateZ(80px)}
+.hero-img.second img{transform:rotate(-6deg) scale(1.1);animation:floatY 6s ease-in-out infinite}
+.hero-img.third{transform:translateZ(24px)}
+.hero-img.third img{transform:rotate(5deg) scale(1.1);animation:floatY 7.5s ease-in-out infinite reverse}
+.hero-img.main img{animation:floatY 8s ease-in-out infinite}
+@keyframes floatY{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.hero-card{transform:translateZ(110px);animation:floatY 5.5s ease-in-out infinite;box-shadow:0 24px 44px rgba(0,0,0,.4)}
+.hero-floor{position:absolute;bottom:-14px;inset-inline:6%;height:44px;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 68%);filter:blur(6px);z-index:0}
+
+/* Marquee strip */
+.marquee{overflow:hidden;background:linear-gradient(90deg,var(--brown),var(--brown-2),var(--brown));color:var(--gold-soft);border-block:1px solid rgba(217,185,127,.35)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marqueeMove 34s linear infinite;padding:13px 0}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{white-space:nowrap;padding:0 26px;font-family:var(--font-display);font-size:1.02rem;letter-spacing:.04em}
+.marquee-track b{color:var(--gold);font-weight:400}
+@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[dir="rtl"] .marquee-track{animation-direction:reverse}
+
+/* Product cards: pointer tilt + glare + depth */
+.grid{perspective:1100px}
+.card{position:relative;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,243,214,.5),transparent 55%);z-index:3}
+@media (pointer:fine){
+  .card:hover{transform:none;box-shadow:0 30px 55px rgba(37,25,18,.24)}
+  .card.tilting::after{opacity:1}
+}
+.card .sku-tag,.card .price-tag{transform:translateZ(34px);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.card-media img{transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card-media img{transform:scale(1.1) rotate(-1deg)}
+
+/* Material / why / step cards */
+.mat-card,.why-card,.step{position:relative;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s;overflow:hidden}
+.mat-card::before,.why-card::before,.step::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+[dir="rtl"] .mat-card::before,[dir="rtl"] .why-card::before,[dir="rtl"] .step::before{transform-origin:right}
+@media (pointer:fine){
+  .mat-card:hover,.why-card:hover,.step:hover{transform:translateY(-8px) rotateX(4deg);box-shadow:0 26px 48px rgba(37,25,18,.2)}
+  .mat-card:hover::before,.why-card:hover::before,.step:hover::before{transform:scaleX(1)}
+}
+.mat-grid,.why-grid,.steps{perspective:1000px}
+
+/* Buttons: shine sweep + 3D press */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;inset-inline-start:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:inset-inline-start .55s ease;pointer-events:none}
+.btn:hover::after{inset-inline-start:120%}
+.btn:active{transform:translateY(1px) scale(.98)}
+
+/* Stats: gold gradient numbers */
+.stat b{background:linear-gradient(120deg,var(--brown),var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Reveal: flip-in */
+.reveal{transform:perspective(900px) rotateX(10deg) translateY(30px);transform-origin:50% 100%}
+.reveal.in{transform:none}
+
+/* CTA band: animated depth */
+.cta-band{position:relative;overflow:hidden;background:linear-gradient(135deg,#453322,#251912 55%,#17100a)}
+.cta-band::before,.cta-band::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.cta-band::before{width:340px;height:340px;top:-150px;inset-inline-end:-80px;background:radial-gradient(circle,rgba(217,185,127,.45),transparent 65%);animation:orbFloat 10s ease-in-out infinite}
+.cta-band::after{width:240px;height:240px;bottom:-120px;inset-inline-start:-50px;background:radial-gradient(circle,rgba(217,185,127,.3),transparent 65%);animation:orbFloat 13s ease-in-out infinite reverse}
+.cta-band>*{position:relative;z-index:1}
+
+/* Product detail media depth */
+.pd-media{perspective:1100px}
+.pd-zoom{box-shadow:0 30px 55px rgba(37,25,18,.22);transition:transform .3s ease-out;will-change:transform}
+
+/* Subpage heads: soft gold wash */
+.page-head{background:radial-gradient(700px 300px at 88% -40%,rgba(217,185,127,.35),transparent 60%)}
+
+/* Header depth */
+.site-header{box-shadow:0 10px 30px rgba(37,25,18,.08)}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-orbit,.marquee-track{animation:none}
+  .hero-img,.hero-card{transform:none}
+}
