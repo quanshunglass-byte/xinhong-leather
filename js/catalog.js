@@ -63,23 +63,6 @@
     sel.value = cur;
   }
 
-  function csvEscape(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-  function downloadCSV() {
-    var list = filtered();
-    var rows = [['SKU', 'Material', 'Price (USD)', 'Dimensions', 'Colors', 'Image', 'Product page']];
-    list.forEach(function (p) {
-      rows.push([p.sku, p.materialEn, p.price == null ? 'Price on request' : Number(p.price).toFixed(2),
-        p.dimensions || '', (p.colors || []).join('; '), p.image, window.productUrl(p)]);
-    });
-    var csv = rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n');
-    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'xinhong-leather-catalog.csv';
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  }
-
   function boot() {
     if (!el('catalog-grid')) return;
     populateMaterials();
@@ -99,7 +82,6 @@
       el('f-search').value = ''; el('f-material').value = ''; el('f-price').value = ''; el('f-sort').value = 'featured';
       render();
     });
-    el('download-csv').addEventListener('click', downloadCSV);
     document.addEventListener('xh-lang-changed', function () { populateMaterials(); render(); });
     render();
   }

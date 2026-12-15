@@ -6,7 +6,7 @@
    - If FORM_ENDPOINT is set in js/config.js: POSTs JSON there and reports
      the real result (success or the server's error).
    - If it is empty (default): does NOT show a fake success. It saves the
-     inquiry locally, offers a downloadable .txt copy, opens WhatsApp with
+     inquiry locally, opens WhatsApp with
      the full inquiry prefilled, and says so plainly on the page. */
 (function () {
   'use strict';
@@ -75,15 +75,6 @@
     return lines.join('\n');
   }
 
-  function downloadTxt(text, filename) {
-    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  }
-
   function showStatus(form, kind, title, html) {
     var box = form.querySelector('.form-status');
     if (!box) return;
@@ -111,7 +102,7 @@
     if (submitBtn) submitBtn.disabled = true;
 
     function fallbackNoEndpoint() {
-      /* Save locally + downloadable copy + WhatsApp — never a fake success. */
+      /* Save locally + WhatsApp handoff — never a fake success. */
       try {
         var saved = JSON.parse(window.localStorage.getItem('xh_inquiry_submissions') || '[]');
         saved.push({ at: new Date().toISOString(), data: d });
@@ -120,10 +111,7 @@
       var wa = window.whatsappUrl(text);
       showStatus(form, 'warn', window.xhT('form.fallback_title'),
         '<p>' + window.esc(window.xhT('form.fallback_text')) + '</p>' +
-        '<p><a class="btn btn-whatsapp" href="' + window.esc(wa) + '" target="_blank" rel="noopener noreferrer">' + window.esc(window.xhT('form.send_whatsapp_alt')) + '</a> ' +
-        '<button type="button" class="btn btn-outline" data-download-txt>' + window.esc(window.xhT('form.download_txt')) + '</button></p>');
-      var dl = form.querySelector('[data-download-txt]');
-      if (dl) dl.addEventListener('click', function () { downloadTxt(text, 'xinhong-inquiry.txt'); });
+        '<p><a class="btn btn-whatsapp" href="' + window.esc(wa) + '" target="_blank" rel="noopener noreferrer">' + window.esc(window.xhT('form.send_whatsapp_alt')) + '</a></p>');
       window.open(wa, '_blank', 'noopener,noreferrer');
       if (submitBtn) submitBtn.disabled = false;
     }
